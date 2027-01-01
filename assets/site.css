@@ -415,6 +415,15 @@ padding:.95rem;font-family:var(--serif);font-size:1.02rem}
 .diagram-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:.8rem}
 @media (max-width:760px){.directory-row{grid-template-columns:minmax(0,1fr) auto}
 .directory-state{display:none}.diagram-grid,.diagram-side{grid-template-columns:minmax(0,1fr)}}
+
+/* SwiftHaul approved logo v2.4.3 */
+.brand-logo{display:inline-block;width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none}
+.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-logo .logo-light{display:none}
+html[data-theme="light"] .brand-logo .logo-dark{display:none}
+html[data-theme="light"] .brand-logo .logo-light{display:block}
+.directory-name{display:flex;align-items:center;gap:.85rem;min-width:0}
+.directory-logo{width:40px;height:40px}
 ::selection{background:#d9a94a;color:#1c1305}
 @media print{.site-header,.theme-toggle,.nav-toggle,.skip-link{display:none!important}
 body{background:#fff;color:#000}.hero{background:none!important}

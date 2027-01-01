@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omor Consortium website generator v2.4.2. Standard library only.
+"""Omor Consortium website generator v2.4.3. Standard library only.
 
 Rebuilt from scratch on 1 January 2027 to match the approved Monolith
 premium concept. Run: python3 build_site.py
@@ -11,7 +11,7 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://hriduan-workspace.github.io/omor-consortium/"
-VERSION = "2.4.2"
+VERSION = "2.4.3"
 
 # slug, name, role line, sector tag, icon key, leadership line, status, url
 COMPANIES = [
@@ -522,6 +522,15 @@ padding:.95rem;font-family:var(--serif);font-size:1.02rem}
 .diagram-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:.8rem}
 @media (max-width:760px){.directory-row{grid-template-columns:minmax(0,1fr) auto}
 .directory-state{display:none}.diagram-grid,.diagram-side{grid-template-columns:minmax(0,1fr)}}
+
+/* SwiftHaul approved logo v2.4.3 */
+.brand-logo{display:inline-block;width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none}
+.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-logo .logo-light{display:none}
+html[data-theme="light"] .brand-logo .logo-dark{display:none}
+html[data-theme="light"] .brand-logo .logo-light{display:block}
+.directory-name{display:flex;align-items:center;gap:.85rem;min-width:0}
+.directory-logo{width:40px;height:40px}
 ::selection{background:#d9a94a;color:#1c1305}
 @media print{.site-header,.theme-toggle,.nav-toggle,.skip-link{display:none!important}
 body{background:#fff;color:#000}.hero{background:none!important}
@@ -759,14 +768,24 @@ def page_band(prefix, eyebrow, title, lede, trail):
 """
 
 
+def swifthaul_logo(prefix, cls="brand-logo"):
+    return (f'<span class="{cls}">'
+            f'<img class="logo-dark" src="{prefix}assets/swifthaul-logo-dark.webp" '
+            f'alt="SwiftHaul logo" width="1090" height="1165" loading="lazy">'
+            f'<img class="logo-light" src="{prefix}assets/swifthaul-logo-light.webp" '
+            f'alt="SwiftHaul logo" width="1165" height="1165" loading="lazy"></span>')
+
+
+
 def company_cards(prefix, config):
     cards = []
     for i, (slug, name, role, sector, ic, lead, status, _url) in enumerate(COMPANIES, 1):
         url = company_url(config, slug)
         href = url if url else f"{prefix}companies/#{slug}"
         rel = ' rel="noopener" target="_blank"' if url else ""
+        mark = swifthaul_logo(prefix) if slug == "swifthaul" else icon(ic)
         cards.append(f"""<li><a class="company-card" href="{href}"{rel}>
-<span class="idx">{i:02d}</span>{icon(ic)}
+<span class="idx">{i:02d}</span>{mark}
 <h3>{name}</h3><p>{role}</p>
 <span class="card-foot"><span class="sector-tag">{sector}</span>
 <span class="card-arrow" aria-hidden="true">→</span></span></a></li>""")
@@ -841,7 +860,8 @@ def hub_directory(prefix, config):
             action = (f'<a class="btn btn-outline btn-small" href="{prefix}companies/#{slug}">'
                       f'View profile <span aria-hidden="true">\u2192</span></a>')
             state = "Website Not stated"
-        rows.append(f"""<li class="directory-row"><div><h3>{name}</h3><p>{role}</p></div>
+        logo = swifthaul_logo(prefix, "brand-logo directory-logo") if slug == "swifthaul" else ""
+        rows.append(f"""<li class="directory-row"><div class="directory-name">{logo}<div><h3>{name}</h3><p>{role}</p></div></div>
 <span class="sector-tag">{sector}</span><span class="directory-state">{state}</span>{action}</li>""")
     return f"""<section class="section" id="directory" aria-labelledby="directory-title">
 <div class="wrap">

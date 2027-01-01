@@ -1,4 +1,4 @@
-# Omor Consortium website checkpoint v2.4.2
+# Omor Consortium website checkpoint v2.4.3
 
 Date: 1 January 2027. Rebuilt from scratch to the approved Monolith premium concept under
 Hriduan direction. Custom domain skipped today. Push plus GitHub Pages verification were
@@ -50,7 +50,7 @@ authorised for this rebuild update only.
   pledge plus sustainability plus careers plus contact. Section 05 was added so the
   sequence carries no gap.
 - Footer: copyright 2027 planning stage line plus Governance plus Sustainability plus
-  Contact links plus Dhaka Bangladesh plus private consortium v2.4.2 planning stage plus
+  Contact links plus Dhaka Bangladesh plus private consortium v2.4.3 planning stage plus
   shared network footer with all twelve companies.
 - Inner pages reuse the exact header plus hero band plus card plus footer system with
   breadcrumbs plus unique SEO plus planning-honest structured data.
