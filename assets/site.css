@@ -424,6 +424,11 @@ html[data-theme="light"] .brand-logo .logo-dark{display:none}
 html[data-theme="light"] .brand-logo .logo-light{display:block}
 .directory-name{display:flex;align-items:center;gap:.85rem;min-width:0}
 .directory-logo{width:40px;height:40px}
+
+/* Every website logo v2.5.0 */
+.company-card .brand-logo{width:46px;height:46px;background:var(--surface2)}
+.brand-logo img{object-fit:contain}
+.company-card .brand-logo img,.directory-logo img{padding:2px}
 ::selection{background:#d9a94a;color:#1c1305}
 @media print{.site-header,.theme-toggle,.nav-toggle,.skip-link{display:none!important}
 body{background:#fff;color:#000}.hero{background:none!important}

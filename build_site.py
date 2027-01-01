@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omor Consortium website generator v2.4.3. Standard library only.
+"""Omor Consortium website generator v2.5.0. Standard library only.
 
 Rebuilt from scratch on 1 January 2027 to match the approved Monolith
 premium concept. Run: python3 build_site.py
@@ -11,7 +11,7 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://hriduan-workspace.github.io/omor-consortium/"
-VERSION = "2.4.3"
+VERSION = "2.5.0"
 
 # slug, name, role line, sector tag, icon key, leadership line, status, url
 COMPANIES = [
@@ -531,6 +531,11 @@ html[data-theme="light"] .brand-logo .logo-dark{display:none}
 html[data-theme="light"] .brand-logo .logo-light{display:block}
 .directory-name{display:flex;align-items:center;gap:.85rem;min-width:0}
 .directory-logo{width:40px;height:40px}
+
+/* Every website logo v2.5.0 */
+.company-card .brand-logo{width:46px;height:46px;background:var(--surface2)}
+.brand-logo img{object-fit:contain}
+.company-card .brand-logo img,.directory-logo img{padding:2px}
 ::selection{background:#d9a94a;color:#1c1305}
 @media print{.site-header,.theme-toggle,.nav-toggle,.skip-link{display:none!important}
 body{background:#fff;color:#000}.hero{background:none!important}
@@ -777,13 +782,35 @@ def swifthaul_logo(prefix, cls="brand-logo"):
 
 
 
+LOGO_FILES = {
+    "technogalaxy": "logos/technogalaxy.svg", "gameverse": "logos/gameverse.webp",
+    "unibuddy": "logos/unibuddy.svg", "bijlibondhu": "logos/bijlibondhu.svg",
+    "auralyn": "logos/auralyn.svg", "punom": "logos/punom.svg",
+    "fawzia-agro": "logos/fawzia-agro.svg", "prianta-boutique": "logos/prianta-boutique.svg",
+    "saffron-dine": "logos/saffron-dine.svg", "dailybasket": "logos/dailybasket.svg",
+    "lexbridge": "logos/lexbridge.svg", "community-complex": "logos/community-complex.svg",
+    "farzana-foundation": "logos/farzana-foundation.svg",
+}
+
+
+def brand_logo(prefix, slug, name, cls="brand-logo"):
+    if slug == "swifthaul":
+        return swifthaul_logo(prefix, cls)
+    f = LOGO_FILES.get(slug)
+    if not f:
+        return ""
+    return (f'<span class="{cls}"><img src="{prefix}assets/{f}" '
+            f'alt="{name} logo" loading="lazy"></span>')
+
+
+
 def company_cards(prefix, config):
     cards = []
     for i, (slug, name, role, sector, ic, lead, status, _url) in enumerate(COMPANIES, 1):
         url = company_url(config, slug)
         href = url if url else f"{prefix}companies/#{slug}"
         rel = ' rel="noopener" target="_blank"' if url else ""
-        mark = swifthaul_logo(prefix) if slug == "swifthaul" else icon(ic)
+        mark = brand_logo(prefix, slug, name)
         cards.append(f"""<li><a class="company-card" href="{href}"{rel}>
 <span class="idx">{i:02d}</span>{mark}
 <h3>{name}</h3><p>{role}</p>
@@ -860,7 +887,7 @@ def hub_directory(prefix, config):
             action = (f'<a class="btn btn-outline btn-small" href="{prefix}companies/#{slug}">'
                       f'View profile <span aria-hidden="true">\u2192</span></a>')
             state = "Website Not stated"
-        logo = swifthaul_logo(prefix, "brand-logo directory-logo") if slug == "swifthaul" else ""
+        logo = brand_logo(prefix, slug, name, "brand-logo directory-logo")
         rows.append(f"""<li class="directory-row"><div class="directory-name">{logo}<div><h3>{name}</h3><p>{role}</p></div></div>
 <span class="sector-tag">{sector}</span><span class="directory-state">{state}</span>{action}</li>""")
     return f"""<section class="section" id="directory" aria-labelledby="directory-title">

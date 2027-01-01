@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Farzana Foundation monogram">
+  <rect width="64" height="64" rx="10" fill="#073f31"/>
+  <rect x="7" y="7" width="50" height="50" rx="5" fill="none" stroke="#c9a35c" stroke-width="2"/>
+  <ellipse cx="32" cy="32" rx="13" ry="19" fill="none" stroke="#d9b36c" stroke-width="3"/>
+</svg>
