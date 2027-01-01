@@ -145,7 +145,7 @@ def main():
                    "A consortium", "in formation.", "Concepts outlined", "Capital committed",
                    "Venture concepts", "Sectors in scope", "Family-led consortium",
                    "Companies incorporated", "Future ventures, by name.",
-                   "Twelve concepts for evaluation", "Farzan Foundation",
+                   "Twelve concepts for evaluation", "Farzana Foundation",
                    "Independent by design", "never owns charity funds",
                    "Investment principles", "Governance and reserved matters",
                    "Foundation pledge", "Sustainability and community", "Careers", "Contact",

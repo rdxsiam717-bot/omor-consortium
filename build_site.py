@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omor Consortium website generator v2.4.1. Standard library only.
+"""Omor Consortium website generator v2.4.2. Standard library only.
 
 Rebuilt from scratch on 1 January 2027 to match the approved Monolith
 premium concept. Run: python3 build_site.py
@@ -11,7 +11,7 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://hriduan-workspace.github.io/omor-consortium/"
-VERSION = "2.4.1"
+VERSION = "2.4.2"
 
 # slug, name, role line, sector tag, icon key, leadership line, status, url
 COMPANIES = [
@@ -785,7 +785,7 @@ def foundation_panel(prefix, config):
 <p class="section-num">02 — Foundation</p>
 <div class="foundation-grid">
 <div>
-<div class="foundation-title">{MONOGRAM}<h2 id="foundation-title">Farzan Foundation</h2></div>
+<div class="foundation-title">{MONOGRAM}<h2 id="foundation-title">Farzana Foundation</h2></div>
 <p class="foundation-sub">Independent charity under founder Hriduan Omor Siam. The Foundation
 stands apart from Consortium ownership at every step. Its accounts stay separate. Its audit
 stays independent. Its safeguarding plus published transparency stay its own.</p>
@@ -804,7 +804,7 @@ stays independent. Its safeguarding plus published transparency stay its own.</p
 </div>
 <div>
 <div class="independence-box">{icon('shield')}
-<p><strong>Independent by design.</strong> Farzan Foundation operates with separate accounts
+<p><strong>Independent by design.</strong> Farzana Foundation operates with separate accounts
 plus independent audit. Omor Consortium promotes the Foundation and may donate to it.
 The Consortium never owns charity funds.</p></div>
 <p class="pledge-line"><strong>10%</strong> of audited yearly consolidated net profit after
@@ -820,7 +820,7 @@ permitted.</p>
 
 DIRECTORY_EXTRA = [
     ("community-complex", "Community Complex", "Separate connected community project", "Community"),
-    ("omor-foundation", "Farzan Foundation", "Independent charity with separate accounts", "Charity"),
+    ("farzana-foundation", "Farzana Foundation", "Independent charity with separate accounts", "Charity"),
 ]
 
 
@@ -829,7 +829,7 @@ def hub_directory(prefix, config):
     entries = [(slug, name, role, sector) for slug, name, role, sector, _ic, _l, _st, _u in COMPANIES]
     entries += DIRECTORY_EXTRA
     for slug, name, role, sector in entries:
-        if slug == "omor-foundation":
+        if slug == "farzana-foundation":
             url = config.get("foundation_url")
         else:
             url = company_url(config, slug)
@@ -877,7 +877,7 @@ def structure_diagram():
 <p class="lede">One parent holds the long horizon. Twelve venture concepts sit beneath it in
 six sectors. The Foundation stands independent beside the Consortium. The Community Complex
 stands separate as a connected project with its own governance.</p>
-<div class="diagram" role="img" aria-label="Diagram. Omor Consortium at the top. Twelve venture concepts below in six sectors. Farzan Foundation independent beside it. Community Complex separate.">
+<div class="diagram" role="img" aria-label="Diagram. Omor Consortium at the top. Twelve venture concepts below in six sectors. Farzana Foundation independent beside it. Community Complex separate.">
 <div class="diagram-top">Omor Consortium<span>Parent investment company. Planning stage.</span></div>
 <div class="diagram-line" aria-hidden="true"></div>
 <div class="diagram-grid">
@@ -889,7 +889,7 @@ stands separate as a connected project with its own governance.</p>
 <div>Research<span>Punom. Lexbridge. Prianta Boutique.</span></div>
 </div>
 <div class="diagram-side">
-<div>Farzan Foundation<span>Independent charity. Separate accounts. Separate audit.</span></div>
+<div>Farzana Foundation<span>Independent charity. Separate accounts. Separate audit.</span></div>
 <div>Community Complex<span>Separate connected project. Own governance.</span></div>
 </div></div></div></section>"""
 
@@ -909,7 +909,7 @@ def home_page(config):
          "scale arrives.", "Leadership", "governance/"),
         ("05", "Foundation pledge",
          "Ten percent of audited yearly net profit is pledged to charity works through the "
-         "independent Farzan Foundation. Independence stays absolute.", "The pledge", "foundation/#pledge"),
+         "independent Farzana Foundation. Independence stays absolute.", "The pledge", "foundation/#pledge"),
         ("06", "Sustainability and community",
          "Future businesses should serve people plus place across Bangladesh with care "
          "built into daily operations.", "Sustainability", "about/#sustainability"),
@@ -1114,28 +1114,28 @@ def foundation_page(config):
         ("2", "Board approval", "Transfer proceeds only through board-approved process with "
          "the decision recorded in full."),
         ("3", "Separate account", "Funds move into the separate account of the independent "
-         "Farzan Foundation. Charity money never mixes with business money."),
+         "Farzana Foundation. Charity money never mixes with business money."),
         ("4", "Published reporting", "The transfer is published in reporting from both sides "
          "so the public record stays clear."),
     ]
     step_html = "".join(f'<li><span class="n">{n}</span><h3>{t}</h3><p>{b}</p></li>'
                         for n, t, b in steps)
     routes = [
-        ("donate", "Donate", "Donation routes for the independent Farzan Foundation are "
+        ("donate", "Donate", "Donation routes for the independent Farzana Foundation are "
          "Not stated at this stage. No payment link is published here today."),
         ("events", "Events", "Charity events promoted through the Consortium will appear "
          "here once confirmed. Current events: Not stated."),
         ("volunteer", "Volunteer", "Volunteer routes will open through the independent "
-         "Farzan Foundation once operations begin. Current routes: Not stated."),
+         "Farzana Foundation once operations begin. Current routes: Not stated."),
         ("transparency", "Transparency reports", "Published transparency reports will live "
-         "here once the independent Farzan Foundation issues them. Current reports: Not stated."),
+         "here once the independent Farzana Foundation issues them. Current reports: Not stated."),
     ]
     route_html = "".join(f"""<article class="info-card reveal" id="{rid}">
 {icon('shield')}<h3>{t}</h3><p>{b}</p></article>""" for rid, t, b in routes)
     body = f"""{header(prefix, "foundation")}
 <main id="main">
-{page_band(prefix, "02 — Foundation", "Farzan Foundation. Independent by design.",
-           "Farzan Foundation is an independent charity under founder Hriduan Omor Siam. It runs "
+{page_band(prefix, "02 — Foundation", "Farzana Foundation. Independent by design.",
+           "Farzana Foundation is an independent charity under founder Hriduan Omor Siam. It runs "
            "directly under the founder. It stays independent from Consortium ownership with "
            "separate accounts plus independent audit plus safeguarding plus published transparency.",
            [("Foundation", "foundation/")])}
@@ -1161,8 +1161,8 @@ the Consortium.</p>
 {rich_section("Pledge mechanics","How the ten percent pledge works.","The pledge is a design rule for future profit years. It is not a donation today. No profit exists yet. No transfer has happened yet.",[("Audited first","Only audited yearly consolidated net profit counts. Estimates never count. Forecasts never count."),("After tax plus reserves","Tax comes first. Lawful reserves come next. The ten percent applies to what remains."),("Board approved","Every transfer needs board approval with published reporting. Quiet transfers are never permitted."),("Loss years protected","Loss years carry no forced transfer. Borrowing to donate is never permitted.")],[("Profit year","10 percent of audited net profit after tax plus lawful reserves"),("Loss year","No forced transfer"),("Reporting","Published after board approval"),("Ownership of charity funds","Foundation alone. Never the Consortium.")],["Situation","Rule"])}
 </main>
 {footer(prefix, "foundation/", config)}"""
-    return (head(prefix, "foundation/", "Farzan Foundation — Independent Charity",
-                 "Farzan Foundation is an independent charity under founder Hriduan Omor Siam with "
+    return (head(prefix, "foundation/", "Farzana Foundation — Independent Charity",
+                 "Farzana Foundation is an independent charity under founder Hriduan Omor Siam with "
                  "separate accounts plus independent audit. Ten percent pledge explained.",
                  config) + body)
 
@@ -1183,7 +1183,7 @@ def governance_page(config):
          "Safeguarding applies wherever people plus children plus charity plus health plus "
          "food plus transport plus legal services are involved."),
         ("globe", "Foundation boundary",
-         "The independent Farzan Foundation connects only to the Consortium directly. No "
+         "The independent Farzana Foundation connects only to the Consortium directly. No "
          "subsidiary connects directly. Support routes through the Consortium first."),
         ("tech", "Legal gates",
          "Legal plus tax confirmation comes before incorporation plus fundraising plus "
@@ -1231,7 +1231,7 @@ yet. Zero capital is committed. Future verified updates will appear here with da
 sources stated plainly.</div>
 <h2>What will appear here</h2>
 <p>Incorporation milestones once legally complete. Venture launches once real. Foundation
-appeals plus events once confirmed by the independent Farzan Foundation. Annual pledge
+appeals plus events once confirmed by the independent Farzana Foundation. Annual pledge
 reporting once audited profit exists.</p>
 <p>Until then this page tells the truth by staying quiet.</p>
 </div></section>
@@ -1259,7 +1259,7 @@ def contact_page(config):
 <p>Public email: <strong>Not stated</strong>. No form collects personal data on this
 site today.</p></article>
 <article class="info-card">{icon('heart')}<h3>Foundation enquiries</h3>
-<p>Farzan Foundation is independent with separate accounts. Donate plus event plus volunteer
+<p>Farzana Foundation is independent with separate accounts. Donate plus event plus volunteer
 routes are Not stated at this stage.</p>
 <p><a class="text-link" href="{prefix}foundation/">Foundation page <span aria-hidden="true">→</span></a></p></article>
 </div>
@@ -1343,7 +1343,7 @@ if(idx>-1){{
 
 DEFAULT_CONFIG = {
     "base_url": "https://hriduan-workspace.github.io/omor-consortium",
-    "foundation_url": "https://hriduan-workspace.github.io/omor-foundation/",
+    "foundation_url": "https://hriduan-workspace.github.io/farzana-foundation/",
     "companies": {
         "technogalaxy": "https://technogalaxy.tech/",
         "gameverse": "https://game-verse.live/",

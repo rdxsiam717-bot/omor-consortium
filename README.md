@@ -1,7 +1,7 @@
 # Omor Consortium website
 
 Parent investment company website in planning stage. Ideas only. Nothing is incorporated
-yet. Zero capital is committed. Version 2.4.1 rebuilt from scratch on 1 January 2027 to
+yet. Zero capital is committed. Version 2.4.2 rebuilt from scratch on 1 January 2027 to
 match the approved Monolith premium concept exactly.
 
 Live address after deployment: https://hriduan-workspace.github.io/omor-consortium/
@@ -107,7 +107,7 @@ Performance budget: HTML plus CSS plus JavaScript under 250 KB. No external requ
 ## Deployment boundary
 
 Push plus GitHub Pages verification were authorised by Hriduan on 1 January 2027 for the
-v2.4.1 rebuild update only. Every later update needs fresh approval before push. The
+v2.4.2 rebuild update only. Every later update needs fresh approval before push. The
 workflow `.github/workflows/pages.yml` rebuilds from `site.config.json` plus runs tests
 plus deploys through GitHub Pages Actions on push to `main`. Pages source must be set to
 GitHub Actions in repository Settings. Custom domain stays disconnected until Hriduan
@@ -117,7 +117,7 @@ directs otherwise.
 
 Omor Consortium is the central hub. TechnoGalaxy plus GameVerse link out to live websites
 from the central config. Every other company links to its internal profile anchor with
-website Not stated. Farzan Foundation connects only to the Consortium directly. Donate plus
+website Not stated. Farzana Foundation connects only to the Consortium directly. Donate plus
 event plus volunteer plus transparency routes point to Foundation page anchors with
 external routes Not stated. Shared network footer lists all twelve companies with roles on
 every page.
