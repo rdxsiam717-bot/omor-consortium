@@ -1,6 +1,9 @@
 # Changelog
 
-## 2.0.0 — 1 January 2027
+## 2.1.0 — 2 January 2027
+Production readiness pass. Social preview image with dimensions, large summary card, web app manifest, favicon file, touch icon, responsive hero image set, print styles, selection colour, mobile menu close on link and Escape, theme colour sync, automatic footer year, sitemap dates and priorities, referrer and colour scheme metadata. Planning stage honesty unchanged. Contact details remain Not stated.
+
+## 2.1.0 — 1 January 2027
 
 Rebuilt from scratch under Hriduan direction dated 1 January 2027. Custom domain skipped
 for now. UI plus structure rebuilt to exactly match the approved Monolith premium concept.
@@ -28,4 +31,4 @@ Push plus GitHub Pages verification authorised for this rebuild update only.
 ## 0.1.0 — 31 December 2026
 
 First local checkpoint. Approved for GitHub push on 1 January 2027. Superseded by the
-2.0.0 rebuild order the same day before any push landed.
+2.1.0 rebuild order the same day before any push landed.

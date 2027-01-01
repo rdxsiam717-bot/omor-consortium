@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omor Consortium website generator v2.0.0. Standard library only.
+"""Omor Consortium website generator v2.1.0. Standard library only.
 
 Rebuilt from scratch on 1 January 2027 to match the approved Monolith
 premium concept. Run: python3 build_site.py
@@ -11,7 +11,7 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://hriduan-workspace.github.io/omor-consortium/"
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 
 # slug, name, role line, sector tag, icon key, leadership line, status, url
 COMPANIES = [
@@ -174,10 +174,10 @@ border:1px solid var(--border);background:var(--surface);color:var(--text);font:
 /* Hero */
 .hero{position:relative;overflow:hidden;background:
 linear-gradient(90deg,rgba(4,7,20,.88) 0%,rgba(4,7,20,.55) 46%,rgba(4,7,20,.08) 78%),
-url("hero-monolith-arch-city-dark.webp") center right/cover no-repeat,var(--bg)}
+image-set(url("hero-monolith-arch-city-dark-1280.webp") 1x,url("hero-monolith-arch-city-dark.webp") 2x) center right/cover no-repeat,var(--bg)}
 html[data-theme="light"] .hero{background:
 linear-gradient(90deg,rgba(250,246,236,.92) 0%,rgba(250,246,236,.62) 46%,rgba(250,246,236,.1) 78%),
-url("hero-monolith-arch-city-light.webp") center right/cover no-repeat,var(--bg)}
+image-set(url("hero-monolith-arch-city-light-1280.webp") 1x,url("hero-monolith-arch-city-light.webp") 2x) center right/cover no-repeat,var(--bg)}
 .arch-art{position:absolute;inset:0;width:100%;height:100%;opacity:.85;pointer-events:none}
 html[data-theme="light"] .arch-art{opacity:.4}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);
@@ -421,6 +421,10 @@ font-size:.85rem;color:var(--muted)}
 :root{--wrap:1680px}
 html{font-size:18px}
 }
+::selection{background:#d9a94a;color:#1c1305}
+@media print{.site-header,.theme-toggle,.nav-toggle,.skip-link{display:none!important}
+body{background:#fff;color:#000}.hero{background:none!important}
+a{text-decoration:none}section{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important;animation:none!important}
@@ -440,6 +444,8 @@ function paint(){
   document.querySelectorAll("[data-theme-toggle]").forEach(function(b){
     b.setAttribute("aria-pressed",t==="light"?"true":"false");
     b.setAttribute("aria-label",t==="light"?"Switch to dark theme":"Switch to light theme");
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta){meta.setAttribute("content",t==="light"?"#f7f2e7":"#05080f");}
     var label=b.querySelector("[data-theme-label]");
     if(label){label.textContent=t==="light"?"Light":"Dark";}
   });
@@ -460,6 +466,15 @@ if(navToggle&&nav){
     var open=nav.classList.toggle("open");
     navToggle.setAttribute("aria-expanded",open?"true":"false");
   });
+  nav.addEventListener("click",function(e){
+    if(e.target.closest("a")){nav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");}
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&nav.classList.contains("open")){
+      nav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");navToggle.focus();}
+  });
 }
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var items=document.querySelectorAll(".reveal");
@@ -473,6 +488,8 @@ if(reduced||!("IntersectionObserver" in window)){
   },{threshold:.12});
   items.forEach(function(el){io.observe(el);});
 }
+document.querySelectorAll("[data-year]").forEach(function(el){
+  el.textContent=String(new Date().getFullYear());});
 var search=document.querySelector("[data-route-search]");
 if(search){
   search.addEventListener("input",function(){
@@ -522,6 +539,8 @@ def head(prefix, route, title, description, config):
         "url": base,
         "description": ("Parent investment company in planning stage. Ideas only at this stage. "
                         "Nothing is incorporated yet. Zero capital is committed."),
+        "logo": base + "assets/icon-512.png",
+        "image": base + "assets/hero-monolith-arch-city-dark.webp",
         "address": {"@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD"},
     }
     return f"""<!DOCTYPE html>
@@ -537,11 +556,21 @@ def head(prefix, route, title, description, config):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{base}assets/hero-monolith-arch-city-dark.webp">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1440">
+<meta property="og:image:alt" content="Omor Consortium Monolith arch and Dhaka skyline linework">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{base}assets/hero-monolith-arch-city-dark.webp">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#05080f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 56'%3E%3Cpath d='M24 3l15 7v36l-15 7L9 46V10z' fill='none' stroke='%23d9a94a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="manifest" href="{prefix}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{prefix}assets/icon-512.png">
+<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
 {HEAD_SCRIPT}
 <link rel="stylesheet" href="{prefix}assets/site.css">
 <script type="application/ld+json">{json.dumps(ld)}</script>
@@ -602,7 +631,7 @@ def footer(prefix, route, config):
 <ul class="network-grid">{''.join(cells)}</ul>
 </div>
 <div class="wrap footer-bar">
-<span>© 2027 Omor Consortium — planning stage. Ideas only.</span>
+<span>© <span data-year>2027</span> Omor Consortium — planning stage. Ideas only.</span>
 <nav aria-label="Footer navigation">
 <a href="{prefix}governance/">Governance</a>
 <a href="{prefix}about/#sustainability">Sustainability</a>
@@ -1129,8 +1158,8 @@ if(idx>-1){{
                  "This Omor Consortium route does not exist. Search real routes or return home.",
                  config) + body)
     # 404 must never be indexed
-    html = html.replace('<meta name="theme-color"',
-                        '<meta name="robots" content="noindex">\n<meta name="theme-color"')
+    html = html.replace('content="index, follow, max-image-preview:large"',
+                        'content="noindex, nofollow"')
     return html
 
 
@@ -1181,11 +1210,27 @@ def build(out_root, config):
         write_file(out_root, rel, content)
     write_file(out_root, "assets/site.css", CSS.strip() + "\n")
     write_file(out_root, "assets/site.js", JS.strip() + "\n")
-    urls = "".join(f"  <url><loc>{base}{route}</loc></url>\n" for route in ROUTES)
+    urls = "".join(f"  <url><loc>{base}{route}</loc><lastmod>2027-01-02</lastmod>"
+                   f"<changefreq>weekly</changefreq>"
+                   f"<priority>{'1.0' if not route else '0.8'}</priority></url>\n"
+                   for route in ROUTES)
     write_file(out_root, "sitemap.xml",
                '<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + urls + "</urlset>\n")
+    write_file(out_root, "manifest.webmanifest", json.dumps({
+        "name": "Omor Consortium", "short_name": "Omor Consortium",
+        "description": "Parent investment company in planning stage. Ideas only at this stage.",
+        "start_url": ".", "scope": ".", "display": "standalone",
+        "background_color": "#05080f", "theme_color": "#05080f",
+        "icons": [{"src": "assets/icon-512.png", "sizes": "512x512",
+                   "type": "image/png", "purpose": "any"}],
+    }, indent=2) + "\n")
+    write_file(out_root, "assets/favicon.svg",
+               "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 56'>"
+               "<rect width='48' height='56' fill='#05080f'/>"
+               "<path d='M24 4l14 7v34l-14 7L10 45V11z' fill='none' "
+               "stroke='#d9a94a' stroke-width='3'/></svg>\n")
     write_file(out_root, "robots.txt",
                "User-agent: *\nAllow: /\n\nSitemap: " + base + "sitemap.xml\n")
     return sorted(pages)

@@ -8,6 +8,8 @@ function paint(){
   document.querySelectorAll("[data-theme-toggle]").forEach(function(b){
     b.setAttribute("aria-pressed",t==="light"?"true":"false");
     b.setAttribute("aria-label",t==="light"?"Switch to dark theme":"Switch to light theme");
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta){meta.setAttribute("content",t==="light"?"#f7f2e7":"#05080f");}
     var label=b.querySelector("[data-theme-label]");
     if(label){label.textContent=t==="light"?"Light":"Dark";}
   });
@@ -28,6 +30,15 @@ if(navToggle&&nav){
     var open=nav.classList.toggle("open");
     navToggle.setAttribute("aria-expanded",open?"true":"false");
   });
+  nav.addEventListener("click",function(e){
+    if(e.target.closest("a")){nav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");}
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&nav.classList.contains("open")){
+      nav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");navToggle.focus();}
+  });
 }
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var items=document.querySelectorAll(".reveal");
@@ -41,6 +52,8 @@ if(reduced||!("IntersectionObserver" in window)){
   },{threshold:.12});
   items.forEach(function(el){io.observe(el);});
 }
+document.querySelectorAll("[data-year]").forEach(function(el){
+  el.textContent=String(new Date().getFullYear());});
 var search=document.querySelector("[data-route-search]");
 if(search){
   search.addEventListener("input",function(){

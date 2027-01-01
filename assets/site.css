@@ -67,10 +67,10 @@ border:1px solid var(--border);background:var(--surface);color:var(--text);font:
 /* Hero */
 .hero{position:relative;overflow:hidden;background:
 linear-gradient(90deg,rgba(4,7,20,.88) 0%,rgba(4,7,20,.55) 46%,rgba(4,7,20,.08) 78%),
-url("hero-monolith-arch-city-dark.webp") center right/cover no-repeat,var(--bg)}
+image-set(url("hero-monolith-arch-city-dark-1280.webp") 1x,url("hero-monolith-arch-city-dark.webp") 2x) center right/cover no-repeat,var(--bg)}
 html[data-theme="light"] .hero{background:
 linear-gradient(90deg,rgba(250,246,236,.92) 0%,rgba(250,246,236,.62) 46%,rgba(250,246,236,.1) 78%),
-url("hero-monolith-arch-city-light.webp") center right/cover no-repeat,var(--bg)}
+image-set(url("hero-monolith-arch-city-light-1280.webp") 1x,url("hero-monolith-arch-city-light.webp") 2x) center right/cover no-repeat,var(--bg)}
 .arch-art{position:absolute;inset:0;width:100%;height:100%;opacity:.85;pointer-events:none}
 html[data-theme="light"] .arch-art{opacity:.4}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);
@@ -314,6 +314,10 @@ font-size:.85rem;color:var(--muted)}
 :root{--wrap:1680px}
 html{font-size:18px}
 }
+::selection{background:#d9a94a;color:#1c1305}
+@media print{.site-header,.theme-toggle,.nav-toggle,.skip-link{display:none!important}
+body{background:#fff;color:#000}.hero{background:none!important}
+a{text-decoration:none}section{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important;animation:none!important}
