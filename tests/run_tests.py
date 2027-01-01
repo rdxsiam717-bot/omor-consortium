@@ -118,7 +118,7 @@ def main():
         check("json-ld parses with config url /" + route, data.get("url") == base, data)
         check("theme toggle /" + route, "data-theme-toggle" in html)
         check("skip link /" + route, "SkipLink" in html)
-        check("network footer /" + route, "NetworkFooter" in html)
+        check("slim footer /" + route, "SlimFooter" in html)
         check("share links carry config base /" + route,
               "share" in html.lower() and base.replace(":", "%3A").replace("/", "%2F") in html)
         check("no .html visible links /" + route,

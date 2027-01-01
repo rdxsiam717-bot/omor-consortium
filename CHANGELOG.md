@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.2.0 — 2 January 2027
+Concept density pass after Hriduan judged the live site unlike the approved Monolith concept. Compact header, narrower planning panel, smaller hero scale, slim stats, dense company cards, compact Foundation panel, five-column numbered row, slim single-bar footer replacing the network directory, light gradient corrected.
+
 ## 2.1.0 — 2 January 2027
 Production readiness pass. Social preview image with dimensions, large summary card, web app manifest, favicon file, touch icon, responsive hero image set, print styles, selection colour, mobile menu close on link and Escape, theme colour sync, automatic footer year, sitemap dates and priorities, referrer and colour scheme metadata. Planning stage honesty unchanged. Contact details remain Not stated.
 

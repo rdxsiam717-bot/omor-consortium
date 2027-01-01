@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omor Consortium website generator v2.1.0. Standard library only.
+"""Omor Consortium website generator v2.2.0. Standard library only.
 
 Rebuilt from scratch on 1 January 2027 to match the approved Monolith
 premium concept. Run: python3 build_site.py
@@ -11,7 +11,7 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://hriduan-workspace.github.io/omor-consortium/"
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 
 # slug, name, role line, sector tag, icon key, leadership line, status, url
 COMPANIES = [
@@ -421,6 +421,50 @@ font-size:.85rem;color:var(--muted)}
 :root{--wrap:1680px}
 html{font-size:18px}
 }
+
+/* Concept density pass v2.2.0 */
+.header-row{min-height:62px;gap:.85rem;padding-top:.35rem;padding-bottom:.35rem}
+.monogram{width:28px;height:33px}.wordmark strong{font-size:1.12rem}
+.wordmark span{font-size:.52rem}.brand-micro{font-size:.5rem;line-height:1.55}
+.main-nav ul{gap:1.05rem}.main-nav a{font-size:.85rem;padding:.5rem .05rem}
+.theme-toggle{min-height:38px;padding:.35rem .8rem;font-size:.82rem}
+.site-header .btn{min-height:40px;padding:.5rem 1rem;font-size:.86rem;border-radius:8px}
+.oc-badge{width:40px;height:40px;font-size:.85rem}
+.hero-grid{grid-template-columns:minmax(0,1.45fr) minmax(300px,.62fr);
+padding-top:clamp(1.8rem,3.6vw,3.2rem);padding-bottom:clamp(1.6rem,3vw,2.6rem);gap:clamp(1.2rem,3vw,3rem)}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.7rem);line-height:1.04;margin-bottom:1rem}
+.hero-sub{font-size:1rem;max-width:30rem;margin-bottom:1.3rem}
+.hero-actions{margin-bottom:1.1rem}.hero .btn{min-height:44px;padding:.6rem 1.15rem}
+.glass-panel{max-width:430px;justify-self:end;width:100%;padding:1.25rem 1.35rem;border-radius:14px}
+.glass-panel h2{font-size:1.55rem;margin:.7rem 0 .5rem}
+.glass-panel p{font-size:.92rem;margin-bottom:.7rem}
+.sector-rows li{padding:.38rem 0;min-height:36px;font-size:.9rem}
+.panel-foot{padding-top:.7rem}
+html[data-theme="light"] .hero h1 .grad{background:linear-gradient(95deg,#24348f,#1d6fb8 45%,#b9822e 90%);
+-webkit-background-clip:text;background-clip:text}
+.stat{padding:.85rem 1rem}.stat .num{font-size:1.65rem}
+.stat .label{font-size:.78rem;margin-top:.25rem}
+.stat-note{padding:.85rem 0 .85rem 1rem;font-size:.82rem}
+.section{padding-top:clamp(1.8rem,3.6vw,3rem);padding-bottom:clamp(1.8rem,3.6vw,3rem)}
+.section-head{margin-bottom:1.2rem}
+.section h2.title{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.company-grid{gap:.65rem}
+.company-card{padding:.85rem;gap:.35rem;border-radius:10px}
+.company-card .icon{width:22px;height:22px}
+.company-card h3{font-size:1rem}
+.company-card p{font-size:.8rem;line-height:1.45}
+.sector-tag{border-radius:999px;font-size:.58rem;padding:.22rem .5rem}
+.foundation-panel{padding:clamp(1.2rem,2.4vw,1.9rem);border-radius:16px}
+.foundation-panel h2{font-size:clamp(1.7rem,2.8vw,2.3rem)}
+.chips{margin-bottom:1rem}.chips li{min-height:38px;padding:.4rem .8rem;font-size:.82rem}
+.foundation-actions{gap:.55rem}.foundation-actions .btn{min-height:42px;padding:.55rem 1rem;font-size:.88rem}
+.numbered-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.numbered-cell{padding:1.1rem 1rem}.numbered-cell .n{font-size:1.55rem}
+.numbered-cell h3{font-size:1.05rem;margin:.45rem 0 .35rem}
+.numbered-cell p{font-size:.88rem}
+.footer-bar{border-top:none;padding-top:.9rem;padding-bottom:1rem;font-size:.8rem;gap:.8rem 1.6rem}
+@media (max-width:1100px){.glass-panel{justify-self:center}.numbered-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.numbered-grid{grid-template-columns:minmax(0,1fr)}}
 ::selection{background:#d9a94a;color:#1c1305}
 @media print{.site-header,.theme-toggle,.nav-toggle,.skip-link{display:none!important}
 body{background:#fff;color:#000}.hero{background:none!important}
@@ -618,18 +662,7 @@ def share_row(route, config):
 
 
 def footer(prefix, route, config):
-    cells = []
-    for slug, name, role, sector, ic, lead, status, _url in COMPANIES:
-        url = company_url(config, slug)
-        href = url if url else f"{prefix}companies/#{slug}"
-        rel = ' rel="noopener" target="_blank"' if url else ""
-        cells.append(f'<li><a href="{href}"{rel}><span class="name">{name}</span>'
-                     f'<span class="role">{role}</span></a></li>')
-    return f"""<footer class="site-footer" data-component="NetworkFooter">
-<div class="wrap network">
-<h2>Consortium network</h2>
-<ul class="network-grid">{''.join(cells)}</ul>
-</div>
+    return f"""<footer class="site-footer" data-component="SlimFooter">
 <div class="wrap footer-bar">
 <span>© <span data-year>2027</span> Omor Consortium — planning stage. Ideas only.</span>
 <nav aria-label="Footer navigation">
