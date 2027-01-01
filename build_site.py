@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omor Consortium website generator v2.2.0. Standard library only.
+"""Omor Consortium website generator v2.3.0. Standard library only.
 
 Rebuilt from scratch on 1 January 2027 to match the approved Monolith
 premium concept. Run: python3 build_site.py
@@ -11,7 +11,7 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://hriduan-workspace.github.io/omor-consortium/"
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 
 # slug, name, role line, sector tag, icon key, leadership line, status, url
 COMPANIES = [
@@ -465,6 +465,29 @@ html[data-theme="light"] .hero h1 .grad{background:linear-gradient(95deg,#24348f
 .footer-bar{border-top:none;padding-top:.9rem;padding-bottom:1rem;font-size:.8rem;gap:.8rem 1.6rem}
 @media (max-width:1100px){.glass-panel{justify-self:center}.numbered-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.numbered-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Concept compression pass v2.3.0 */
+.hero-grid{padding-top:clamp(1.4rem,2.6vw,2.4rem);padding-bottom:clamp(1.2rem,2.2vw,2rem)}
+.hero h1{font-size:clamp(2.3rem,4.6vw,4.2rem);margin-bottom:.85rem}
+.eyebrow{margin-bottom:.85rem}.hero-sub{margin-bottom:1rem}
+.hero-actions{margin-bottom:.85rem}
+.glass-panel{max-width:400px;padding:1.05rem 1.2rem}
+.glass-panel h2{font-size:1.38rem}
+.sector-rows li{min-height:32px;padding:.28rem 0;font-size:.86rem}
+.stat{padding:.65rem .9rem}.stat .num{font-size:1.45rem}
+.stat-note{padding:.65rem 0 .65rem 1rem}
+.section-head{margin-bottom:.9rem}
+.company-card{padding:.75rem}.company-card p{font-size:.78rem}
+.foundation-grid{grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr)}
+.foundation-actions{flex-wrap:nowrap}
+.foundation-actions .btn{font-size:.82rem;padding:.5rem .8rem;white-space:nowrap}
+.footer-bar{flex-wrap:nowrap;white-space:nowrap;gap:.7rem 1.1rem;font-size:.76rem;
+padding-top:.75rem;padding-bottom:.85rem}
+.footer-bar nav{gap:1rem}.share-row{gap:.9rem;flex-wrap:nowrap}
+html[data-theme="light"] .arch-art{opacity:.16}
+html[data-theme="light"] .glass-panel{background:rgba(255,253,247,.72)}
+@media (max-width:1100px){.foundation-grid{grid-template-columns:minmax(0,1fr)}
+.foundation-actions{flex-wrap:wrap}.footer-bar{flex-wrap:wrap;white-space:normal}}
 ::selection{background:#d9a94a;color:#1c1305}
 @media print{.site-header,.theme-toggle,.nav-toggle,.skip-link{display:none!important}
 body{background:#fff;color:#000}.hero{background:none!important}
