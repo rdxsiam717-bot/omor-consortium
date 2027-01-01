@@ -9,7 +9,7 @@ authorised for this rebuild update only.
 - Push refused with 403. The Muse GitHub App installation still does not include the
   omor-consortium repository. Nothing was pushed. Repository head verified unchanged at
   3266d9dac8d0b1aee872ad4b83e50eef02b97714 with stand-in README only. The Pages address
-  https://rdxsiam717-bot.github.io/omor-consortium/ returns 404 today.
+  https://hriduan-workspace.github.io/omor-consortium/ returns 404 today.
 - Single tap needed from Hriduan: select omor-consortium for Muse access in the GitHub
   App installation. Then push plus read-back plus Pages verification proceed inside the
   same authorisation.
@@ -58,7 +58,7 @@ authorised for this rebuild update only.
 ## One central base URL configuration
 
 `site.config.json` holds `base_url` plus `foundation_url` plus the sister-company URL map.
-Today `base_url` is https://rdxsiam717-bot.github.io/omor-consortium with foundation plus
+Today `base_url` is https://hriduan-workspace.github.io/omor-consortium with foundation plus
 ten company URLs null meaning Not stated. `build_site.py` renders canonical tags plus Open
 Graph URLs plus Twitter URLs plus sitemap plus robots sitemap line plus JSON-LD urls plus
 share links plus sister-company links from that one file. Internal links stay relative.

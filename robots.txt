@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rdxsiam717-bot.github.io/omor-consortium/sitemap.xml
+Sitemap: https://hriduan-workspace.github.io/omor-consortium/sitemap.xml

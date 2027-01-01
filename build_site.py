@@ -10,7 +10,7 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BASE = "https://rdxsiam717-bot.github.io/omor-consortium/"
+BASE = "https://hriduan-workspace.github.io/omor-consortium/"
 VERSION = "2.0.0"
 
 # slug, name, role line, sector tag, icon key, leadership line, status, url
@@ -1135,7 +1135,7 @@ if(idx>-1){{
 
 
 DEFAULT_CONFIG = {
-    "base_url": "https://rdxsiam717-bot.github.io/omor-consortium",
+    "base_url": "https://hriduan-workspace.github.io/omor-consortium",
     "foundation_url": None,
     "companies": {
         "technogalaxy": "https://technogalaxy.tech/",

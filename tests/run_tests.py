@@ -246,22 +246,22 @@ def main():
             data = json.loads(ld.group(1)) if ld else {}
             check("switch json-ld /" + route, data.get("url") == new_base)
             check("switch share links /" + route,
-                  "example.invalid" in html and "rdxsiam717-bot.github.io" not in html)
+                  "example.invalid" in html and "hriduan-workspace.github.io" not in html)
             before = sorted(internal_hrefs(html_by_route[route]))
             after = sorted(internal_hrefs(html))
             check("switch internal links unchanged /" + route, before == after,
                   (before, after))
         temp_sitemap = read(tmp, "sitemap.xml")
         check("switch sitemap", new_base + "about/" in temp_sitemap
-              and "rdxsiam717-bot.github.io" not in temp_sitemap)
+              and "hriduan-workspace.github.io" not in temp_sitemap)
         temp_robots = read(tmp, "robots.txt")
         check("switch robots", ("Sitemap: " + new_base + "sitemap.xml") in temp_robots
-              and "rdxsiam717-bot.github.io" not in temp_robots)
+              and "hriduan-workspace.github.io" not in temp_robots)
         for dirpath, _dirs, filenames in os.walk(tmp):
             for name in filenames:
                 text = open(os.path.join(dirpath, name), encoding="utf-8").read()
                 check("switch no old base in " + name,
-                      "rdxsiam717-bot.github.io/omor-consortium" not in text)
+                      "hriduan-workspace.github.io/omor-consortium" not in text)
 
     print("\n%d passed, %d failed" % (passed, len(failed)))
     if failed:

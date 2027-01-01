@@ -4,7 +4,7 @@ Parent investment company website in planning stage. Ideas only. Nothing is inco
 yet. Zero capital is committed. Version 2.0.0 rebuilt from scratch on 1 January 2027 to
 match the approved Monolith premium concept exactly.
 
-Live address after deployment: https://rdxsiam717-bot.github.io/omor-consortium/
+Live address after deployment: https://hriduan-workspace.github.io/omor-consortium/
 
 ## Locked design
 
@@ -43,7 +43,7 @@ with zero rewriting.
 
 ```json
 {
-  "base_url": "https://rdxsiam717-bot.github.io/omor-consortium",
+  "base_url": "https://hriduan-workspace.github.io/omor-consortium",
   "foundation_url": null,
   "companies": {
     "technogalaxy": "https://technogalaxy.tech/",
@@ -75,7 +75,7 @@ switch takes one edit plus one rebuild plus one redeploy.
    workflow in this repo does not require a committed CNAME file. Never guess this step.
 6. In GitHub repository Settings open Pages. Set the custom domain there. Point DNS at
    GitHub Pages per GitHub guidance. Apex domains use A records to GitHub Pages addresses.
-   Subdomains use a CNAME record to `rdxsiam717-bot.github.io`. Wait for the certificate.
+   Subdomains use a CNAME record to `hriduan-workspace.github.io`. Wait for the certificate.
    Then enforce HTTPS.
 7. Push to `main` after Hriduan approves that update. The workflow rebuilds plus tests
    plus deploys. Verify live title plus canonical plus sitemap plus robots plus key routes
