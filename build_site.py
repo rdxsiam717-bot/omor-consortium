@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omor Consortium website generator v2.3.0. Standard library only.
+"""Omor Consortium website generator v2.3.1. Standard library only.
 
 Rebuilt from scratch on 1 January 2027 to match the approved Monolith
 premium concept. Run: python3 build_site.py
@@ -11,7 +11,7 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://hriduan-workspace.github.io/omor-consortium/"
-VERSION = "2.3.0"
+VERSION = "2.3.1"
 
 # slug, name, role line, sector tag, icon key, leadership line, status, url
 COMPANIES = [
@@ -488,6 +488,18 @@ html[data-theme="light"] .arch-art{opacity:.16}
 html[data-theme="light"] .glass-panel{background:rgba(255,253,247,.72)}
 @media (max-width:1100px){.foundation-grid{grid-template-columns:minmax(0,1fr)}
 .foundation-actions{flex-wrap:wrap}.footer-bar{flex-wrap:wrap;white-space:normal}}
+
+/* Concept finish pass v2.3.1 */
+.numbered-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.numbered-cell{padding:1rem .8rem}.numbered-cell h3{font-size:.98rem}
+.numbered-cell p{font-size:.82rem}
+.progress-line{margin:.45rem 0 .55rem}
+html[data-theme="light"] .arch-art{opacity:.07}
+html[data-theme="light"] .glass-panel{background:rgba(255,253,247,.55);
+border-color:#c9b384}
+html[data-theme="light"] .company-card{border-color:#cdbb92}
+@media (max-width:1100px){.numbered-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.numbered-grid{grid-template-columns:minmax(0,1fr)}}
 ::selection{background:#d9a94a;color:#1c1305}
 @media print{.site-header,.theme-toggle,.nav-toggle,.skip-link{display:none!important}
 body{background:#fff;color:#000}.hero{background:none!important}
