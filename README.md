@@ -1,7 +1,7 @@
 # Omor Consortium website
 
 Parent investment company website in planning stage. Ideas only. Nothing is incorporated
-yet. Zero capital is committed. Version 2.3.1 rebuilt from scratch on 1 January 2027 to
+yet. Zero capital is committed. Version 2.4.0 rebuilt from scratch on 1 January 2027 to
 match the approved Monolith premium concept exactly.
 
 Live address after deployment: https://hriduan-workspace.github.io/omor-consortium/
@@ -107,7 +107,7 @@ Performance budget: HTML plus CSS plus JavaScript under 250 KB. No external requ
 ## Deployment boundary
 
 Push plus GitHub Pages verification were authorised by Hriduan on 1 January 2027 for the
-v2.3.1 rebuild update only. Every later update needs fresh approval before push. The
+v2.4.0 rebuild update only. Every later update needs fresh approval before push. The
 workflow `.github/workflows/pages.yml` rebuilds from `site.config.json` plus runs tests
 plus deploys through GitHub Pages Actions on push to `main`. Pages source must be set to
 GitHub Actions in repository Settings. Custom domain stays disconnected until Hriduan

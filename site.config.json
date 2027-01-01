@@ -1,18 +1,19 @@
 {
   "base_url": "https://hriduan-workspace.github.io/omor-consortium",
-  "foundation_url": null,
+  "foundation_url": "https://hriduan-workspace.github.io/omor-foundation/",
   "companies": {
     "technogalaxy": "https://technogalaxy.tech/",
     "gameverse": "https://game-verse.live/",
-    "unibuddy": null,
+    "unibuddy": "https://unibuddy-bd.vercel.app/",
     "bijlibondhu": null,
     "auralyn": null,
-    "punom": null,
-    "fawzia-agro": null,
-    "prianta-boutique": null,
-    "saffron-dine": null,
-    "dailybasket": null,
-    "swifthaul": null,
-    "lexbridge": null
+    "punom": "https://hriduan-workspace.github.io/punom-rd/",
+    "fawzia-agro": "https://hriduan-workspace.github.io/fawzia-agro/",
+    "prianta-boutique": "https://hriduan-workspace.github.io/prianta-boutique/",
+    "saffron-dine": "https://hriduan-workspace.github.io/saffron-dine/",
+    "dailybasket": "https://hriduan-workspace.github.io/dailybasket/",
+    "swifthaul": "https://hriduan-workspace.github.io/swifthaul/",
+    "lexbridge": "https://hriduan-workspace.github.io/lexbridge/",
+    "community-complex": "https://hriduan-workspace.github.io/community-complex/"
   }
 }

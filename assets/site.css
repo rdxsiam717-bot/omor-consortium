@@ -393,6 +393,28 @@ border-color:#c9b384}
 html[data-theme="light"] .company-card{border-color:#cdbb92}
 @media (max-width:1100px){.numbered-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.numbered-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Hub directory v2.4.0 */
+.btn-small{min-height:40px;padding:.5rem .95rem;font-size:.85rem}
+.directory-list{list-style:none;margin:1.4rem 0 0;padding:0;border-top:1px solid var(--border)}
+.directory-row{display:grid;grid-template-columns:minmax(0,1.6fr) auto auto auto;gap:1rem;
+align-items:center;padding:.85rem 0;border-bottom:1px solid var(--border)}
+.directory-row h3{font-family:var(--serif);font-size:1.08rem;margin:0;font-weight:600}
+.directory-row p{color:var(--muted);margin:.15rem 0 0;font-size:.88rem}
+.directory-state{color:var(--muted);font-size:.82rem;white-space:nowrap}
+.diagram{margin-top:1.4rem;border:1px solid var(--border);border-radius:16px;
+padding:1.4rem;background:linear-gradient(160deg,var(--surface2),var(--surface))}
+.diagram-top{max-width:420px;margin:0 auto;text-align:center;border:1px solid var(--accent);
+border-radius:12px;padding:1rem;font-family:var(--serif);font-size:1.25rem}
+.diagram-top span,.diagram-grid span,.diagram-side span{display:block;font-family:var(--sans);
+font-size:.82rem;color:var(--muted);margin-top:.35rem}
+.diagram-line{width:1px;height:28px;background:var(--accent);margin:0 auto}
+.diagram-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.diagram-grid>div,.diagram-side>div{border:1px solid var(--border);border-radius:12px;
+padding:.95rem;font-family:var(--serif);font-size:1.02rem}
+.diagram-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:.8rem}
+@media (max-width:760px){.directory-row{grid-template-columns:minmax(0,1fr) auto}
+.directory-state{display:none}.diagram-grid,.diagram-side{grid-template-columns:minmax(0,1fr)}}
 ::selection{background:#d9a94a;color:#1c1305}
 @media print{.site-header,.theme-toggle,.nav-toggle,.skip-link{display:none!important}
 body{background:#fff;color:#000}.hero{background:none!important}

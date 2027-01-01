@@ -83,8 +83,8 @@ def main():
     config = json.load(open(os.path.join(ROOT, "site.config.json"), encoding="utf-8"))
     base = config["base_url"].rstrip("/") + "/"
     check("config base_url present", bool(config.get("base_url")), config)
-    check("config foundation_url null today", config.get("foundation_url") is None)
-    check("config sister map has 12 companies", len(config.get("companies", {})) == 12)
+    check("config foundation_url live", bool(config.get("foundation_url")))
+    check("config sister map has 13 entries", len(config.get("companies", {})) == 13)
 
     html_by_route = {}
     for route, rel in PAGES.items():
@@ -246,7 +246,7 @@ def main():
             data = json.loads(ld.group(1)) if ld else {}
             check("switch json-ld /" + route, data.get("url") == new_base)
             check("switch share links /" + route,
-                  "example.invalid" in html and "hriduan-workspace.github.io" not in html)
+                  "example.invalid" in html and "hriduan-workspace.github.io/omor-consortium" not in html)
             before = sorted(internal_hrefs(html_by_route[route]))
             after = sorted(internal_hrefs(html))
             check("switch internal links unchanged /" + route, before == after,

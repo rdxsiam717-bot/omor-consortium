@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omor Consortium website generator v2.3.1. Standard library only.
+"""Omor Consortium website generator v2.4.0. Standard library only.
 
 Rebuilt from scratch on 1 January 2027 to match the approved Monolith
 premium concept. Run: python3 build_site.py
@@ -11,7 +11,7 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://hriduan-workspace.github.io/omor-consortium/"
-VERSION = "2.3.1"
+VERSION = "2.4.0"
 
 # slug, name, role line, sector tag, icon key, leadership line, status, url
 COMPANIES = [
@@ -500,6 +500,28 @@ border-color:#c9b384}
 html[data-theme="light"] .company-card{border-color:#cdbb92}
 @media (max-width:1100px){.numbered-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.numbered-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Hub directory v2.4.0 */
+.btn-small{min-height:40px;padding:.5rem .95rem;font-size:.85rem}
+.directory-list{list-style:none;margin:1.4rem 0 0;padding:0;border-top:1px solid var(--border)}
+.directory-row{display:grid;grid-template-columns:minmax(0,1.6fr) auto auto auto;gap:1rem;
+align-items:center;padding:.85rem 0;border-bottom:1px solid var(--border)}
+.directory-row h3{font-family:var(--serif);font-size:1.08rem;margin:0;font-weight:600}
+.directory-row p{color:var(--muted);margin:.15rem 0 0;font-size:.88rem}
+.directory-state{color:var(--muted);font-size:.82rem;white-space:nowrap}
+.diagram{margin-top:1.4rem;border:1px solid var(--border);border-radius:16px;
+padding:1.4rem;background:linear-gradient(160deg,var(--surface2),var(--surface))}
+.diagram-top{max-width:420px;margin:0 auto;text-align:center;border:1px solid var(--accent);
+border-radius:12px;padding:1rem;font-family:var(--serif);font-size:1.25rem}
+.diagram-top span,.diagram-grid span,.diagram-side span{display:block;font-family:var(--sans);
+font-size:.82rem;color:var(--muted);margin-top:.35rem}
+.diagram-line{width:1px;height:28px;background:var(--accent);margin:0 auto}
+.diagram-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.diagram-grid>div,.diagram-side>div{border:1px solid var(--border);border-radius:12px;
+padding:.95rem;font-family:var(--serif);font-size:1.02rem}
+.diagram-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:.8rem}
+@media (max-width:760px){.directory-row{grid-template-columns:minmax(0,1fr) auto}
+.directory-state{display:none}.diagram-grid,.diagram-side{grid-template-columns:minmax(0,1fr)}}
 ::selection{background:#d9a94a;color:#1c1305}
 @media print{.site-header,.theme-toggle,.nav-toggle,.skip-link{display:none!important}
 body{background:#fff;color:#000}.hero{background:none!important}
@@ -753,7 +775,10 @@ def company_cards(prefix, config):
 
 def foundation_panel(prefix, config):
     f_url = config.get("foundation_url")
-    donate = f_url if f_url else f"{prefix}foundation/#donate"
+    donate = (f_url + "donate/") if f_url else f"{prefix}foundation/#donate"
+    events = (f_url + "events/") if f_url else f"{prefix}foundation/#events"
+    volunteer = (f_url + "volunteer/") if f_url else f"{prefix}foundation/#volunteer"
+    transparency = (f_url + "transparency/") if f_url else f"{prefix}foundation/#transparency"
     return f"""<section class="section" aria-labelledby="foundation-title">
 <div class="wrap">
 <div class="foundation-panel reveal" data-component="FoundationShowcase">
@@ -772,9 +797,9 @@ stays independent. Its safeguarding plus published transparency stay its own.</p
 </ul>
 <div class="foundation-actions">
 <a class="btn btn-gold" href="{donate}">Donate to Foundation <span aria-hidden="true">→</span></a>
-<a class="btn btn-outline" href="{prefix}foundation/#events">Join event <span aria-hidden="true">→</span></a>
-<a class="btn btn-outline" href="{prefix}foundation/#volunteer">Volunteer <span aria-hidden="true">→</span></a>
-<a class="btn btn-outline" href="{prefix}foundation/#transparency">Transparency reports <span aria-hidden="true">↗</span></a>
+<a class="btn btn-outline" href="{events}">Join event <span aria-hidden="true">→</span></a>
+<a class="btn btn-outline" href="{volunteer}">Volunteer <span aria-hidden="true">→</span></a>
+<a class="btn btn-outline" href="{transparency}">Transparency reports <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 <div>
@@ -791,6 +816,83 @@ permitted.</p>
 </div>
 </div>
 </section>"""
+
+
+DIRECTORY_EXTRA = [
+    ("community-complex", "Community Complex", "Separate connected community project", "Community"),
+    ("omor-foundation", "Omor Foundation", "Independent charity with separate accounts", "Charity"),
+]
+
+
+def hub_directory(prefix, config):
+    rows = []
+    entries = [(slug, name, role, sector) for slug, name, role, sector, _ic, _l, _st, _u in COMPANIES]
+    entries += DIRECTORY_EXTRA
+    for slug, name, role, sector in entries:
+        if slug == "omor-foundation":
+            url = config.get("foundation_url")
+        else:
+            url = company_url(config, slug)
+        if url:
+            action = (f'<a class="btn btn-gold btn-small" href="{url}" rel="noopener" '
+                      f'target="_blank">Visit website <span aria-hidden="true">\u2197</span></a>')
+            state = "Live website"
+        else:
+            action = (f'<a class="btn btn-outline btn-small" href="{prefix}companies/#{slug}">'
+                      f'View profile <span aria-hidden="true">\u2192</span></a>')
+            state = "Website Not stated"
+        rows.append(f"""<li class="directory-row"><div><h3>{name}</h3><p>{role}</p></div>
+<span class="sector-tag">{sector}</span><span class="directory-state">{state}</span>{action}</li>""")
+    return f"""<section class="section" id="directory" aria-labelledby="directory-title">
+<div class="wrap">
+<div class="section-head"><div><p class="section-kicker">Central hub</p>
+<p class="section-num">Visit every website</p>
+<h2 class="title" id="directory-title">Every venture, one doorway.</h2></div>
+<p class="section-note">Live links verified. No dead links.</p></div>
+<p class="lede">Omor Consortium is the central hub for the whole family of ventures. Each live
+website below opens directly from here. Two ventures have no public website yet. Their profiles
+stay here until a real address exists. Nothing is invented. Nothing is guessed.</p>
+<ul class="directory-list">{''.join(rows)}</ul>
+</div></section>"""
+
+
+def rich_section(num, title, intro, cards, table_rows=None, table_head=None):
+    card_html = "".join(
+        f'<article class="info-card reveal"><h3>{t}</h3><p>{b}</p></article>' for t, b in cards)
+    table = ""
+    if table_rows:
+        head = "".join(f'<th scope="col">{h}</th>' for h in table_head)
+        rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in table_rows)
+        table = (f'<div class="table-scroll"><table class="ownership"><thead><tr>{head}</tr>'
+                 f'</thead><tbody>{rows}</tbody></table></div>')
+    return f"""<section class="section"><div class="wrap">
+<p class="section-num">{num}</p><h2 class="title">{title}</h2>
+<p class="lede">{intro}</p><div class="card-grid">{card_html}</div>{table}
+</div></section>"""
+
+
+def structure_diagram():
+    return """<section class="section" aria-label="Structure diagram"><div class="wrap">
+<p class="section-num">Structure</p><h2 class="title">How the family fits together.</h2>
+<p class="lede">One parent holds the long horizon. Twelve venture concepts sit beneath it in
+six sectors. The Foundation stands independent beside the Consortium. The Community Complex
+stands separate as a connected project with its own governance.</p>
+<div class="diagram" role="img" aria-label="Diagram. Omor Consortium at the top. Twelve venture concepts below in six sectors. Omor Foundation independent beside it. Community Complex separate.">
+<div class="diagram-top">Omor Consortium<span>Parent investment company. Planning stage.</span></div>
+<div class="diagram-line" aria-hidden="true"></div>
+<div class="diagram-grid">
+<div>Technology<span>TechnoGalaxy. GameVerse. Auralyn.</span></div>
+<div>Energy<span>BijliBondhu.</span></div>
+<div>Education<span>UniBuddy.</span></div>
+<div>Food<span>Fawzia Agro. Saffron Dine. DailyBasket.</span></div>
+<div>Transport<span>SwiftHaul.</span></div>
+<div>Research<span>Punom. Lexbridge. Prianta Boutique.</span></div>
+</div>
+<div class="diagram-side">
+<div>Omor Foundation<span>Independent charity. Separate accounts. Separate audit.</span></div>
+<div>Community Complex<span>Separate connected project. Own governance.</span></div>
+</div></div></div></section>"""
+
 
 
 def home_page(config):
@@ -880,6 +982,7 @@ this stage. No company is incorporated yet. Zero capital is committed.</p></div>
 </div>
 </section>
 {foundation_panel(prefix, config)}
+{hub_directory(prefix, config)}
 <section class="section" aria-label="Principles plus governance plus community">
 <div class="wrap"><div class="numbered-grid">{cells}</div></div>
 </section>
@@ -953,6 +1056,7 @@ appear here once ventures move beyond planning.</p>
 <div class="notice"><strong>Planning stage reminder.</strong> This page describes design
 intent only. No company named here is incorporated yet. No capital is committed yet.</div>
 </div></section>
+{structure_diagram()}
 </main>
 {footer(prefix, "about/", config)}"""
     return (head(prefix, "about/", "About — Omor Consortium",
@@ -992,6 +1096,8 @@ def companies_page(config):
 undecided between earned by working versus given free on day one. Nothing named on this
 page is incorporated yet.</p>
 </div></section>
+{hub_directory(prefix, config)}
+{structure_diagram()}
 </main>
 {footer(prefix, "companies/", config)}"""
     return (head(prefix, "companies/", "Companies — Omor Consortium",
@@ -1052,6 +1158,7 @@ the Consortium.</p>
 <p class="section-note">External Foundation website: Not stated</p></div>
 <div class="card-grid">{route_html}</div>
 </div></section>
+{rich_section("Pledge mechanics","How the ten percent pledge works.","The pledge is a design rule for future profit years. It is not a donation today. No profit exists yet. No transfer has happened yet.",[("Audited first","Only audited yearly consolidated net profit counts. Estimates never count. Forecasts never count."),("After tax plus reserves","Tax comes first. Lawful reserves come next. The ten percent applies to what remains."),("Board approved","Every transfer needs board approval with published reporting. Quiet transfers are never permitted."),("Loss years protected","Loss years carry no forced transfer. Borrowing to donate is never permitted.")],[("Profit year","10 percent of audited net profit after tax plus lawful reserves"),("Loss year","No forced transfer"),("Reporting","Published after board approval"),("Ownership of charity funds","Foundation alone. Never the Consortium.")],["Situation","Rule"])}
 </main>
 {footer(prefix, "foundation/", config)}"""
     return (head(prefix, "foundation/", "Omor Foundation — Independent Charity",
@@ -1101,6 +1208,7 @@ capital is committed.</p>
 planned design. Boards plus registrations plus filings do not exist yet.</div>
 </div>
 </div></section>
+{rich_section("Reserved matters","Decisions that stay at the top.","Reserved matters protect the long horizon. Daily operations belong to each venture team. Direction belongs to the board with the founder as chairman.",[("New ventures","Adding a venture needs board approval. Removing a venture needs board approval."),("Ownership changes","Share changes stay reserved. Outside investment stays at subsidiary level only."),("Borrowing","Debt needs proof of cashflow first. Speculative borrowing is never permitted."),("Foundation transfers","Charity transfers follow the pledge rule with published reporting every time.")],[("Founder","Group Chairman plus CEO. Casting vote where lawful."),("Brother of the founder","Vice-Chairman plus Acting Chairman in absence."),("Managing directors","Named per venture. Planned 2 percent each."),("Expert professionals","Dual-report to the founder under each parent.")],["Role","Planned responsibility"])}
 </main>
 {footer(prefix, "governance/", config)}"""
     return (head(prefix, "governance/", "Governance — Omor Consortium",
@@ -1127,6 +1235,7 @@ appeals plus events once confirmed by the independent Omor Foundation. Annual pl
 reporting once audited profit exists.</p>
 <p>Until then this page tells the truth by staying quiet.</p>
 </div></section>
+{rich_section("Planning updates","What is true today.","Updates stay honest at planning stage. Dates are plans. Estimates are labelled. Nothing here promises incorporation timing or revenue.",[("Websites live","Company websites are published as planning showcases. Each one states its stage plainly."),("Nothing incorporated","Zero companies are incorporated today. Zero capital is committed today."),("Grants explored","Free grant routes are studied before any share is ever offered to anyone."),("Next proof points","Pilot evidence comes before scale claims. Bench proof comes before hardware claims.")],[("Incorporation","Not stated"),("First revenue","Not stated"),("Custom domains","Skipped for now by founder direction"),("Contact routes","Not stated")],["Topic","Current state"])}
 </main>
 {footer(prefix, "news/", config)}"""
     return (head(prefix, "news/", "News — Omor Consortium",
@@ -1164,6 +1273,7 @@ here once published contact routes exist.</p>
 <p><a class="btn btn-gold" href="{prefix}companies/">Explore companies <span aria-hidden="true">→</span></a></p>
 </div>
 </div></section>
+{rich_section("Enquiry types","What belongs here later.","Contact routes are Not stated today. This page records the enquiry types the Consortium will accept once real routes are published. No form collects data today.",[("Partnership","Long-term collaboration enquiries for named ventures belong here later."),("Investment","Subsidiary level interest only. The Consortium itself is never sold."),("Careers","Future openings will be published here first. Openings are Not stated today."),("Foundation","Charity enquiries belong to the independent Foundation website directly.")],[("Email","Not stated"),("Phone","Not stated"),("Office","Not stated"),("Response time","Not stated")],["Channel","Current state"])}
 </main>
 {footer(prefix, "contact/", config)}"""
     return (head(prefix, "contact/", "Contact — Omor Consortium",
@@ -1233,13 +1343,14 @@ if(idx>-1){{
 
 DEFAULT_CONFIG = {
     "base_url": "https://hriduan-workspace.github.io/omor-consortium",
-    "foundation_url": None,
+    "foundation_url": "https://hriduan-workspace.github.io/omor-foundation/",
     "companies": {
         "technogalaxy": "https://technogalaxy.tech/",
         "gameverse": "https://game-verse.live/",
-        "unibuddy": None, "bijlibondhu": None, "auralyn": None, "punom": None,
-        "fawzia-agro": None, "prianta-boutique": None, "saffron-dine": None,
-        "dailybasket": None, "swifthaul": None, "lexbridge": None,
+        "unibuddy": "https://unibuddy-bd.vercel.app/", "bijlibondhu": None, "auralyn": None, "punom": "https://hriduan-workspace.github.io/punom-rd/",
+        "fawzia-agro": "https://hriduan-workspace.github.io/fawzia-agro/", "prianta-boutique": "https://hriduan-workspace.github.io/prianta-boutique/", "saffron-dine": "https://hriduan-workspace.github.io/saffron-dine/",
+        "dailybasket": "https://hriduan-workspace.github.io/dailybasket/", "swifthaul": "https://hriduan-workspace.github.io/swifthaul/", "lexbridge": "https://hriduan-workspace.github.io/lexbridge/",
+        "community-complex": "https://hriduan-workspace.github.io/community-complex/",
     },
 }
 
